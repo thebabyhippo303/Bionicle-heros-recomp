@@ -18,3 +18,12 @@
   and renamed (`bh-gc`, `BH_*`, `scripts/bhdisc.py`), with that host's
   per-core lock (`69f0acf`). The launcher links this port's own repository,
   https://github.com/thebabyhippo303/Bionicle-heros-recomp.
+- The lift stopped on a reachable zero word at `8022299C` (after a
+  function's return, called by `bl` from `8021D350`): the linker stripped
+  that callee; on a GameCube the word raises an illegal-instruction
+  exception. The profile names it as a known stop
+  (`"known_stops": ["8022299C:00000000"]`): the lift checks the word, ends
+  that path there and emits a trap, and stays strict everywhere else
+  (`lift/kit07-known-stops.patch` on a private copy of the pinned kit,
+  `scripts/patch_kit.sh`, the OutRun 2006 pattern). Lifted: 8,008 guest
+  functions in one native core.
