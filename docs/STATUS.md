@@ -1,0 +1,20 @@
+# Status
+
+## Timeline (2026-12-18, CST)
+
+- 22:12 disc staged from the user's archive (a 7z archive named `.zip`):
+  `GVHE4F` "BIONICLE Heroes" (USA, revision 1), NKit ISO 922,900,480 bytes,
+  6,637 files. `main.dol` 2,862,688 bytes, SHA-256 `cbb7c8fb…28ea`.
+  No REL modules. SDK built April and May 2004 (OS May 21 2004, GX and AX
+  Apr 5 2004): AX audio library present; 725 DSP-ADPCM sounds; 4 `.h4m`
+  movies, decoded by the game's own code.
+- Function boundaries found and the SDK named by code signature against the
+  earlier GameCube ports.
+- Direct GX profile (`lift/dgx.json`): this game's GXBegin (`80249A74`,
+  header store `80249B20`, `__GXData` at `r13-12928`, GX library
+  `80246250..8024DE88`) and its matrix loads proven word for word against
+  Dino Thunder's, though this GX library was built in 2004.
+- The Power Rangers: Dino Thunder host, scripts, launcher and tests copied
+  and renamed (`bh-gc`, `BH_*`, `scripts/bhdisc.py`), with that host's
+  per-core lock (`69f0acf`). The launcher's website link stays empty until
+  this port's own repository exists.

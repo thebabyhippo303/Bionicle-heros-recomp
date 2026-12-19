@@ -1,0 +1,17 @@
+{
+ "symbols": "intake/symbols.named.txt",
+ "GXLoadPosMtxImm": "8024D0E0",
+ "GXLoadTexMtxImm": "8024D1B4",
+ "GXLoadNrmMtxImm": "8024D130",
+ "GXBegin": "80249A74",
+ "GXBegin_sth": "80249B20",
+ "gxdata": [
+  13,
+  -12928
+ ],
+ "layout_checked": [],
+ "gx_lib": [
+  "80246250",
+  "8024DE88"
+ ]
+}
