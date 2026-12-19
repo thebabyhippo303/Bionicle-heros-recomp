@@ -193,6 +193,12 @@ has the exact verified list, the stops met and how each was closed.
 
 ## Performance
 
+**Not a clean measurement; to be redone.** Every number below was taken
+while the same laptop also encoded the live stream (the encoder used about a
+full core) and showed the stream's pages, so it understates the port and is
+kept only until a clean run replaces it: an idle machine, the CPU clocks
+checked before the run, the conditions written beside the numbers.
+
 Measured 2026-12-19 on the laptop (Intel Core Ultra 7 155H, Arc graphics,
 Linux, 15 GB) with the Eye of Providence **0.1.4 release** and the `-O2`
 core, renderer at 1× (640 × 480), the performance overlay on, while the
