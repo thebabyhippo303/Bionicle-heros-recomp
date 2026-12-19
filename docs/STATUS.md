@@ -45,3 +45,12 @@
   New Game, the memory card file created and the first save written to
   slot 1 (`saves/GVHE4F-A.raw`), the autosave notice, then in control of
   Toa Jaller in the hub, 30 FPS.
+- 00:11-00:20 the hub's Zone Select hall: Avak's Stronghold, Reidak's Desert
+  and Zaktan's Jungle locked; Vezok's Coastline open (0/4 levels). Through
+  its tunnel to the level portals; "Piraka Bluff" entered with A at the
+  portal. The level's opening scene (Thok and Vezok), then in control of
+  Toa Kongu on the bluff, 30 FPS.
+- 00:20-00:23 first fight: Kongu's laser (A) took out the first enemies
+  (the counter 0 -> 50 -> 150), shot open the blue containers (170), health
+  full. Save states made in the hub, at the zone, at the portal and at the
+  level's start (`../work/states`).
