@@ -199,7 +199,7 @@ core, renderer at 1× (640 × 480), the performance overlay on, while the
 laptop also encoded a live stream. The route is a fight: started from the
 save state at Piraka Bluff's start (`--load-state`, field 36457, with the
 memory card as it was), about 80 s of fighting played live with the
-keyboard (Kongu's laser, enemies and a crab-like Piraka creature down, the
+keyboard (Kongu's laser, enemies and a crab-like creature down, the
 score 0 → 780, Kongu down to his last heart, then the next Toa), recorded
 with `BH_PAD_RECORD`; 5,487 video fields = 91 guest seconds. Every replay
 below reproduced the live run exactly: the same 2,743 game pictures, each
@@ -219,7 +219,7 @@ video field, 30 a second, in all of the fight.
 13 of the fight's 2,339 pictures (0.6%) came late, at 42–54 ms where 33.4
 was due; that is the port's delivery, and it is what the 1% low shows.
 
-![The fight, replayed at real speed: Kongu's laser on a Piraka creature, the overlay at 30 FPS, Speed 100%, Max 186%](docs/screenshots/fight-replay-overlay.png)
+![The fight, replayed at real speed: Kongu's laser on a creature by a rock, the overlay at 30 FPS, Speed 100%, Max 186%](docs/screenshots/fight-replay-overlay.png)
 
 **Uncapped** (`--uncapped`, how much headroom there is; two runs):
 
@@ -232,7 +232,7 @@ The route ran in 35 s and 36 s instead of 91 s (2.6× real time): the fight
 has about 2.6 times the work this laptop needs for 30 FPS on average, and
 1.4 times in its slowest 1%. The 347 ms frame of the second run is a single
 stall of the laptop (it is not in the first run). In play the overlay showed
-the CPU thread at 40–55% and GX and GPU under 15%.
+the CPU thread at 40–55% and GX and GPU under 20%.
 
 ## Replay and diagnostics
 
