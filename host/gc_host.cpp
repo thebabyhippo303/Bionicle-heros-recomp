@@ -489,6 +489,7 @@ struct Core {
     uint32_t* tail_thread = nullptr;
     NgxSlot* scopes = nullptr;
     void (*spill)() = nullptr;       // nimbus_gx_spill: pending whole commands of a scope leave as records
+    int* gp_direct = nullptr;        // sagas_gp_direct: 1 while the CP link is on, 0 while a display list records
 };
 constexpr unsigned kNgxScopeSlots = 16;
 // A symbol of one core: an image inside a shared module has its prefix on every symbol it defines.
@@ -563,6 +564,13 @@ struct Machine {
     bool bp_active = false;
     u64 bp_offset = 0;
     bool cp_active = false;
+    // Display-list recording (GXBeginDisplayList): the CP link is off (CP_CTRL bit 4) and the CPU FIFO (PI)
+    // points at the list's buffer, so the gather-pipe bytes go into guest RAM at the PI write pointer, as on the
+    // console (Nimbus 2.4's gather_write). The PI FIFO is kept apart from the CP's: while linked both describe
+    // the same FIFO and the CP's model answers; while recording the PI's does.
+    bool gp_linked = true;
+    u32 pi_base = 0, pi_end = 0, pi_wptr = 0, pi_burst = 0;
+    u64 dl_bytes = 0, dl_lists = 0;
     u16 pe_token = 0;
     u16 pe_ctrl = 0;              // PE 0x0A: b0/b1 token/finish int enable, b2/b3 token/finish int status
     u32 pe_finish_seen = 0;      // renderer draw-done reports already taken
@@ -1245,7 +1253,8 @@ void dsp_mail_from_cpu(Machine& m, u32 mail) {
                 // Mario Sunshine's jdsp[], 7,392 bytes); AX as Yu-Gi-Oh! The Falsebound
                 // Kingdom uploads it (0x1F20 bytes), as Harvest Moon: A Wonderful
                 // Life does (0x19E0 bytes) and as Power Rangers: Dino Thunder does (0x1EC0 bytes, AX
-                // library of Dec 2 2003: its command lists go through the same
+                // library of Dec 2 2003) and as Battalion Wars does (0x1F00 bytes, AX library of
+                // Apr 5 2004; its parameter blocks checked there from dumps) (their command lists go through the same
                 // frame, which stops loudly on any command it does not know, and a
                 // voice that turns on the newer low-pass block stops it too).
                 // Anything else is a loud stop that names its fingerprint, never AX
@@ -1256,7 +1265,8 @@ void dsp_mail_from_cpu(Machine& m, u32 mail) {
                     for (u32 i = 0; i < n; ++i) h = (h ^ m.ram[a + i]) * 0x100000001b3ull;
                 const bool jaudio = n == 0x1CE0 && h == 0x598CD1528550A1E3ull;
                 const bool ax = (n == 0x1F20 && h == 0x78B0D72937588197ull) || (n == 0x19E0 && h == 0x22F550C4A656EDE8ull) ||
-                                (n == 0x1EC0 && h == 0xDF45D3DC67675988ull);
+                                (n == 0x1EC0 && h == 0xDF45D3DC67675988ull) ||
+                                (n == 0x1F00 && h == 0x7708BDFA41638A48ull);  // AX library Apr 5 2004 (checked in Battalion Wars)
                 std::fprintf(stderr, "bh-gc: DSP microcode %08x+%x fnv %016llx: %s\n", a, n, (unsigned long long)h,
                              jaudio ? "JAudio" : ax ? "AX" : "unrecognised");
                 if (!jaudio && !ax) m.loud_stop("unrecognised DSP microcode (its fnv above): no handler", n);
@@ -1559,7 +1569,26 @@ void host_gx_lift(int mode) {
 // (the draw stays open and leaves as one record); inside a GX scope the
 // pending whole commands leave as records. Anything else would need a
 // FIFO byte path, which this port does not have: loud stop.
+// The CP link is off (a display list is recording): the bytes go into guest RAM at the PI FIFO write pointer,
+// in 32-byte bursts that wrap from the FIFO's end to its base (Nimbus 2.4's gather_write / gather_advance).
+void gp_record(Machine& m, u64 value, u8 size) {
+    for (int i = int(size) - 1; i >= 0; --i) {
+        const u32 a = (m.pi_wptr + m.pi_burst) & 0x01FFFFFFu;
+        if (a >= kRamSize) m.loud_stop("display-list byte outside guest RAM", m.pi_wptr + m.pi_burst);
+        m.ram[a] = u8(value >> (8 * i));
+        ++m.dl_bytes;
+        if (++m.pi_burst == 32u) {
+            m.pi_burst = 0;
+            m.pi_wptr = m.pi_wptr == m.pi_end ? m.pi_base : m.pi_wptr + 32u;
+        }
+    }
+}
+
 void gp_host_store(Machine& m, u64 value, u8 size) {
+    if (!m.gp_linked) {
+        gp_record(m, value, size);
+        return;
+    }
     if (!m.gp_buf || !m.gp_n) m.loud_stop("gather-pipe store before Direct GX was wired", u32(value));
     if (*m.gp_n + size > kGpBufBytes) {
         if (m.gx_draw_open && *m.gx_draw_open) {
@@ -1956,6 +1985,10 @@ u16 mmio_read16(Machine& m, u32 addr) {
         // FIFO base / end / write pointer: 32-bit registers, high half at the
         // lower address like the cause and mask (GXGetFifoPtrs reads the write
         // pointer as one word and makes it cached: OSPhysicalToCached).
+        if (!m.gp_linked && off >= 0x0C && off <= 0x16) {
+            const u32 r = off < 0x10 ? m.pi_base : off < 0x14 ? m.pi_end : m.pi_wptr;
+            return (off & 2) ? u16(r & 0xFFFF) : u16(r >> 16);
+        }
         if (off == 0x0C) return u16(m.cp_base >> 16);
         if (off == 0x0E) return u16(m.cp_base & 0xFFFF);
         if (off == 0x10) return u16(m.cp_end >> 16);
@@ -2046,6 +2079,21 @@ u16 mmio_read16(Machine& m, u32 addr) {
     }
 }
 
+// CP_CTRL bit 4 (GPLinkEnable): on, the gather pipe feeds the GP (the core's typed records); off, a display list
+// is recording into the CPU FIFO (the core's stores come here, and go into RAM).
+void set_gp_link(Machine& m, bool on) {
+    if (on == m.gp_linked) return;
+    if (!on && m.gx_draw_open && *m.gx_draw_open) m.loud_stop("CP link turned off inside an open draw", *m.gx_draw_open);
+    m.gp_linked = on;
+    for (Core& c : m.cores)
+        if (c.gp_direct) *c.gp_direct = on ? 1 : 0;
+    if (!on) ++m.dl_lists;
+    if (BENV("BH_TRACE_DL"))
+        std::fprintf(stderr, "[dl] link %s pc=%08x lr=%08x pi base=%08x end=%08x wptr=%08x lists=%llu bytes=%llu\n", on ? "on" : "off",
+                     m.cpu.pc, m.cpu.lr, m.pi_base, m.pi_end, m.pi_wptr, (unsigned long long)m.dl_lists,
+                     (unsigned long long)m.dl_bytes);
+}
+
 void mmio_write16(Machine& m, u32 addr, u16 v) {
     const u32 page = flipper_block(addr);
     const u32 off = addr - page;
@@ -2054,6 +2102,7 @@ void mmio_write16(Machine& m, u32 addr, u16 v) {
     case 0x0000: { // CP
         const u32 o = off & 0x7E;
         if (o <= 0x02) gx_flush(m); // link/control change: finish the old stream segment first
+        if (o == 0x02) set_gp_link(m, (v & 0x10) != 0);
         // CP FIFO registers (GXSetGPFifo): base 0x20, end 0x24, write pointer 0x34, read pointer 0x38, breakpoint
         // 0x3C (kept in mmio); 32-bit values written as low half then high half.
         if (o == 0x20) m.cp_base = (m.cp_base & 0xFFFF0000u) | v;
@@ -2096,13 +2145,21 @@ void mmio_write16(Machine& m, u32 addr, u16 v) {
             }
             m.pi_mask = (m.pi_mask & 0xFFFF0000u) | v;
         }
-        if (off == 0x0C) m.cp_base = (m.cp_base & 0xFFFF) | (u32(v) << 16);
-        if (off == 0x0E) m.cp_base = (m.cp_base & 0xFFFF0000u) | v;
-        if (off == 0x10) m.cp_end = (m.cp_end & 0xFFFF) | (u32(v) << 16);
-        if (off == 0x12) m.cp_end = (m.cp_end & 0xFFFF0000u) | v;
-        if (off == 0x14) cp_set_wptr(m, (m.cp_wptr & 0xFFFF) | (u32(v) << 16));
-        if (off == 0x16) cp_set_wptr(m, (m.cp_wptr & 0xFFFF0000u) | v);
-        m.cp_active = m.cp_base != 0 && m.cp_end > m.cp_base;
+        if (off >= 0x0C && off <= 0x16) {
+            u32& r = off < 0x10 ? m.pi_base : off < 0x14 ? m.pi_end : m.pi_wptr;
+            r = (off & 2) ? ((r & 0xFFFF0000u) | v) : ((r & 0xFFFF) | (u32(v) << 16));
+            r &= ~31u;
+            if (off >= 0x14) m.pi_burst = 0;
+        }
+        if (m.gp_linked) { // (a recording's GXSetCPUFifo moves the CPU FIFO only: the GP's stays where it is)
+            if (off == 0x0C) m.cp_base = (m.cp_base & 0xFFFF) | (u32(v) << 16);
+            if (off == 0x0E) m.cp_base = (m.cp_base & 0xFFFF0000u) | v;
+            if (off == 0x10) m.cp_end = (m.cp_end & 0xFFFF) | (u32(v) << 16);
+            if (off == 0x12) m.cp_end = (m.cp_end & 0xFFFF0000u) | v;
+            if (off == 0x14) cp_set_wptr(m, (m.cp_wptr & 0xFFFF) | (u32(v) << 16));
+            if (off == 0x16) cp_set_wptr(m, (m.cp_wptr & 0xFFFF0000u) | v);
+            m.cp_active = m.cp_base != 0 && m.cp_end > m.cp_base;
+        }
         break;
     case 0x5000: // DSP / ARAM / AI DMA
         switch (off) {
@@ -3417,7 +3474,8 @@ void wire_core_gx(Machine& m, Core& c) {
     if (auto cur = reinterpret_cast<const volatile u32**>(csym(c, "nimbus_gx_curthread")))
         *cur = reinterpret_cast<const volatile u32*>(m.ram + 0xE4);
     *lift_slot = &host_gx_lift;
-    *gp_direct = 1; // GX writes go through the core's gather-pipe buffer -> typed records
+    c.gp_direct = gp_direct;
+    *gp_direct = m.gp_linked ? 1 : 0; // linked: the core's gather-pipe buffer -> typed records; else recording
 }
 
 // Make core `next` the owner of the gather state: its copy takes the
