@@ -27,3 +27,9 @@
   (`lift/kit07-known-stops.patch` on a private copy of the pinned kit,
   `scripts/patch_kit.sh`, the OutRun 2006 pattern). Lifted: 8,008 guest
   functions in one native core.
+
+## Save states (2026-12-19)
+
+- F5 / F7, the F1 menu's Save / Load and `--load-state FILE`, the same code as
+  the Battalion Wars host (proven there in a 3D scene). Builds; not yet run in
+  this game, which has not had its first boot.
