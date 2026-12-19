@@ -125,11 +125,15 @@ log.
 | `C` / `S` | X / Y | Not verified in play |
 | `D` | Z | Not verified in play |
 | `Q` / `W` | L / R | Not verified in play |
+| `I` `J` `K` `L` | C-stick | Not verified in play |
+| `T` `F` `G` `H` | D-pad | Not verified in play |
 | `Return` | Start | Skip an intro or scene; pause (Resume / Options / Quit) |
 | `F5` / `F7` | — | Save state / load the newest state |
 | `F1` / `F3` / `F11` | — | Renderer menu / performance overlay / full screen |
 
-In menus the highlighted choice pulses; the stick moves it and A picks it.
+The first two columns are the port's key table (the launcher's
+**Controls**). In menus the highlighted choice pulses; the stick moves it
+and A picks it.
 A controller works as player 1 through the renderer's SDL3 input; bind
 buttons in F1 → Controls.
 
