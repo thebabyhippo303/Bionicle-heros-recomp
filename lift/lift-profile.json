@@ -3,6 +3,9 @@
   "target": "gc",
   "id": "GVHE4F",
   "options": {
-    "gx_profile": "dgx.json"
+    "gx_profile": "dgx.json",
+    "known_stops": [
+      "8022299C:00000000"
+    ]
   }
 }
