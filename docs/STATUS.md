@@ -31,11 +31,17 @@
 ## Save states (2026-12-19)
 
 - F5 / F7, the F1 menu's Save / Load and `--load-state FILE`, the same code as
-  the Battalion Wars host (proven there in a 3D scene). Builds; not yet run in
-  this game, which has not had its first boot.
+  the Battalion Wars host (proven there in a 3D scene).
+- 00:10 proven here: saved with Toa Jaller in the hub courtyard, walked into
+  the temple corridor, loaded; back in the courtyard, drawn correctly.
 - 00:20 first boot past the GX init: the game waited forever in GXWaitDrawDone.
   The draw-done and a token were raised in the same slice; the token's handler
   writes PE 0x0A back as it read it (0xF), which acknowledged the finish too,
   so the finish handler never ran. Now a draw-done that meets a pending token
   is raised once the game has acknowledged the token, as the GPU's order
   would have it. First picture: the health and safety screen, 30 FPS.
+- 00:03-00:10 the menus to the game: the license screen, the Piraka and TT
+  Games intros (Start skips), the title (Press Start, the copyright text),
+  New Game, the memory card file created and the first save written to
+  slot 1 (`saves/GVHE4F-A.raw`), the autosave notice, then in control of
+  Toa Jaller in the hub, 30 FPS.
