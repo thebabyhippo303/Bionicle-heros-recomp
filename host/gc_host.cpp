@@ -1244,7 +1244,7 @@ void dsp_mail_from_cpu(Machine& m, u32 mail) {
                 // command protocol the host has been checked against. JAudio (Super
                 // Mario Sunshine's jdsp[], 7,392 bytes); AX as Yu-Gi-Oh! The Falsebound
                 // Kingdom uploads it (0x1F20 bytes), as Harvest Moon: A Wonderful
-                // Life does (0x19E0 bytes) and as this game does (0x1EC0 bytes, AX
+                // Life does (0x19E0 bytes) and as Power Rangers: Dino Thunder does (0x1EC0 bytes, AX
                 // library of Dec 2 2003: its command lists go through the same
                 // frame, which stops loudly on any command it does not know, and a
                 // voice that turns on the newer low-pass block stops it too).

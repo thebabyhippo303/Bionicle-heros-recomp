@@ -16,5 +16,5 @@
   Dino Thunder's, though this GX library was built in 2004.
 - The Power Rangers: Dino Thunder host, scripts, launcher and tests copied
   and renamed (`bh-gc`, `BH_*`, `scripts/bhdisc.py`), with that host's
-  per-core lock (`69f0acf`). The launcher's website link stays empty until
-  this port's own repository exists.
+  per-core lock (`69f0acf`). The launcher links this port's own repository,
+  https://github.com/thebabyhippo303/Bionicle-heros-recomp.

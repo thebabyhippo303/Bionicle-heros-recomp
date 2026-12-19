@@ -29,7 +29,7 @@ import bhdisc  # noqa: E402
 
 SETTINGS = WORK / "launcher-settings.json"
 EOP_USER = WORK / "eop" / "user"
-REPO_URL = ""   # this port's own repository, once it exists (never another game's)
+REPO_URL = "https://github.com/thebabyhippo303/Bionicle-heros-recomp"   # this port's own repository (never another game's)
 DEFAULTS = {"disc": "", "scale": 2, "fullscreen": False, "vsync": False, "overlay": True, "volume": 100}
 SCALES = [(1, "1x  640 x 480 (original)"), (2, "2x  1280 x 960"), (3, "3x  1920 x 1440"),
           (4, "4x  2560 x 1920"), (5, "5x  3200 x 2400"), (6, "6x  3840 x 2880")]
