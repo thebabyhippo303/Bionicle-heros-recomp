@@ -54,3 +54,14 @@
   (the counter 0 -> 50 -> 150), shot open the blue containers (170), health
   full. Save states made in the hub, at the zone, at the portal and at the
   level's start (`../work/states`).
+- 2026-12-19 01:19-01:27 performance pass. Route: a fight on Piraka Bluff
+  from the level-start state (`--load-state`, field 36457; card copied as it
+  was), played live, recorded with `BH_PAD_RECORD` (116 pad changes, fields
+  36457-41944). Kongu fought to his last heart and fell; the game switched to
+  the next Toa (white armour, ice shots). Replays from the same state, real
+  speed once and uncapped twice, all identical to the live run (2,743
+  pictures by field and draw count; the first picture after a load has a
+  draw count from the load and is left out). Real speed: 30.0 FPS, 1% low
+  24.4, every picture two fields apart, 13 late (42-54 ms). Uncapped: 80.2 /
+  77.5 FPS, 1% low 43.8 / 43.1, 2.6x real time; one 347 ms stall in the
+  second run only. EoP 0.1.4 release, renderer 1x.

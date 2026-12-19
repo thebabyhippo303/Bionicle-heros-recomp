@@ -37,7 +37,10 @@ autosave notice; in control of Toa Jaller in the hub (30 FPS); the Zone
 Select hall (Avak's Stronghold, Reidak's Desert and Zaktan's Jungle locked,
 Vezok's Coastline open); the Piraka Bluff portal, the level's opening scene,
 and the first fight as Toa Kongu (enemies down, containers shot open, 170
-pieces, full health). Save states (F5 / F7) in the hub. Not verified yet:
+pieces, full health). Save states (F5 / F7) in the hub. A second fight on
+Piraka Bluff recorded from the level-start save state (Kongu down to his
+last heart, then the game switching to the next Toa) and replayed from it
+exactly, for the performance numbers below. Not verified yet:
 finishing a level, loading the game's save after a restart, a game started
 with the launcher's PLAY button (the launcher was checked to show everything
 ready; the play above was started with `scripts/run.sh`), mask powers and
@@ -190,12 +193,46 @@ has the exact verified list, the stops met and how each was closed.
 
 ## Performance
 
-No route has been measured for this port yet. What the overlay showed while
-playing on the laptop (Intel Core Ultra 7 155H, Arc graphics, Linux,
-renderer at 1×): 60 FPS in the intros, the game's own 30 FPS in the hub and
-on Piraka Bluff, Speed 100%, and Max (headroom) between about 250% and
-450%. A recorded route with uncapped and paced numbers, 1% lows and frame
-times is still to do.
+Measured 2026-12-19 on the laptop (Intel Core Ultra 7 155H, Arc graphics,
+Linux, 15 GB) with the Eye of Providence **0.1.4 release** and the `-O2`
+core, renderer at 1× (640 × 480), the performance overlay on, while the
+laptop also encoded a live stream. The route is a fight: started from the
+save state at Piraka Bluff's start (`--load-state`, field 36457, with the
+memory card as it was), about 80 s of fighting played live with the
+keyboard (Kongu's laser, enemies and a crab-like Piraka creature down, the
+score 0 → 780, Kongu down to his last heart, then the next Toa), recorded
+with `BH_PAD_RECORD`; 5,487 video fields = 91 guest seconds. Every replay
+below reproduced the live run exactly: the same 2,743 game pictures, each
+at the same field with the same number of draws (the first picture after a
+load is left out of that check: its draw count starts from the load).
+FPS counts game pictures, timed from `BH_FRAME_LOG`, with the release
+tools' `timing_stats` (1% low = the FPS of the slowest 1% of frame times).
+
+**At real speed** (what you play): the game makes a picture every second
+video field, 30 a second, in all of the fight.
+
+| Stretch | Avg FPS | 1% low | Lowest second | Frame ms p50 / p99 / max |
+|---|---|---|---|---|
+| Fight on Piraka Bluff (78 s) | **30.0** | **24.4** | 29 | 33.1 / 41.0 / 53.9 |
+| Whole route (91 s) | 30.0 | 24.2 | 29 | 33.1 / 41.2 / 53.9 |
+
+13 of the fight's 2,339 pictures (0.6%) came late, at 42–54 ms where 33.4
+was due; that is the port's delivery, and it is what the 1% low shows.
+
+![The fight, replayed at real speed: Kongu's laser on a Piraka creature, the overlay at 30 FPS, Speed 100%, Max 186%](docs/screenshots/fight-replay-overlay.png)
+
+**Uncapped** (`--uncapped`, how much headroom there is; two runs):
+
+| Stretch | Avg FPS | 1% low | Lowest second | Frame ms p50 / p99 / max |
+|---|---|---|---|---|
+| Fight on Piraka Bluff | **80.2 / 77.5** | **43.8 / 43.1** | 67 / 38 | 11.5 / 22.8 / 30.7 · 11.7 / 23.2 / 346.9 |
+| Whole route | 78.9 / 76.7 | 43.3 / 43.0 | 61 / 51 | 11.7 / 23.1 / 34.7 · 11.8 / 23.3 / 346.9 |
+
+The route ran in 35 s and 36 s instead of 91 s (2.6× real time): the fight
+has about 2.6 times the work this laptop needs for 30 FPS on average, and
+1.4 times in its slowest 1%. The 347 ms frame of the second run is a single
+stall of the laptop (it is not in the first run). In play the overlay showed
+the CPU thread at 40–55% and GX and GPU under 15%.
 
 ## Replay and diagnostics
 
@@ -216,7 +253,10 @@ guest threads at the stop: where `GXWaitDrawDone` showed), `BH_DUMP_RAM=FILE`,
 `BH_FRAME_LOG=FILE`. `BH_DET_SYNC=0` raises GPU interrupts when the renderer
 reports instead of at the emulated point (faster, not exact).
 
-No recorded route ships yet: a replay of the first fight is still to do.
+A route can also start from a save state: record and replay with the same
+`--load-state FILE` and a copy of the memory card as it was. The fight
+above was measured that way; the recorded route is game input only and is
+not in this repository yet.
 
 ## Smoke test
 
@@ -266,6 +306,10 @@ then.
 - **T+2 h 15 min** — The Eye of Providence 0.1.4 release in place of a local
   build; the launcher's lift line corrected (no REL modules); this README in
   the template's structure, with pictures from the live play.
+- **T+2 h 53 min–3 h 01 min** — Performance: a fight on Piraka Bluff
+  recorded from the level-start state, replayed from it exactly at real
+  speed (30.0 FPS, 1% low 24.4) and twice uncapped (about 80 FPS, 2.6× real
+  time).
 
 ## Changes made to Eye of Providence
 
