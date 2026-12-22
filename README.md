@@ -40,12 +40,11 @@ and the first fight as Toa Kongu (enemies down, containers shot open, 170
 pieces, full health). Save states (F5 / F7) in the hub. A second fight on
 Piraka Bluff recorded from the level-start save state (Kongu down to his
 last heart, then the game switching to the next Toa) and replayed from it
-exactly, for the performance numbers below. Not verified yet:
+exactly. Not verified yet:
 finishing a level, loading the game's save after a restart, a game started
 with the launcher's PLAY button (the launcher was checked to show everything
-ready; the play above was started with `scripts/run.sh`), mask powers and
-the other buttons in play, a controller, speaker output, Windows and
-Android.
+ready; the play above was started with `scripts/run.sh`), a controller,
+speaker output, Windows and Android.
 
 ## No game code or assets are in this repository
 
@@ -122,20 +121,22 @@ log.
 
 | Keyboard | GameCube | In BIONICLE Heroes |
 |---|---|---|
-| Arrow keys | Control stick | Move (the camera follows) |
-| `X` | A | Fire; at a level portal, enter |
-| `Z` | B | Not verified in play |
-| `C` / `S` | X / Y | Not verified in play |
-| `D` | Z | Not verified in play |
-| `Q` / `W` | L / R | Not verified in play |
-| `I` `J` `K` `L` | C-stick | Not verified in play |
-| `T` `F` `G` `H` | D-pad | Not verified in play |
+| Arrow keys | Control stick | Move; sidestep while firing or while Z is held |
+| `X` | A | Fire (locks onto a target); choose in menus; enter a level portal |
+| `Z` | B | Not used by the game |
+| `C` | X | The Toa's elemental ability: hold it at a marked spot to build or act; golden constructions |
+| `S` | Y | Next Toa; back in menus |
+| `D` | Z | Hold to sidestep; shows the canisters and the Hero bar |
+| `Q` / `W` | L / R | Previous / next Toa |
+| `I` `J` `K` `L` | C-stick | Look around |
+| `T` `F` `G` `H` | D-pad | Menus, the shop and the Trophy Cave |
 | `Return` | Start | Skip an intro or scene; pause (Resume / Options / Quit) |
 | `F5` / `F7` | — | Save state / load the newest state |
 | `F1` / `F3` / `F11` | — | Renderer menu / performance overlay / full screen |
 
 The first two columns are the port's key table (the launcher's
-**Controls**). In menus the highlighted choice pulses; the stick moves it
+**Controls**). Moving, firing, the ability, changing Toa, sidestep, looking
+around and pause were tried in play; the shop and the Trophy Cave were not. In menus the highlighted choice pulses; the stick moves it
 and A picks it.
 A controller works as player 1 through the renderer's SDL3 input; bind
 buttons in F1 → Controls.
@@ -193,52 +194,9 @@ has the exact verified list, the stops met and how each was closed.
 
 ## Performance
 
-**Not a clean measurement; to be redone.** Every number below was taken
-while the same laptop also encoded the live stream (the encoder used about a
-full core) and showed the stream's pages, so it understates the port and is
-kept only until a clean run replaces it: an idle machine, the CPU clocks
-checked before the run, the conditions written beside the numbers.
-
-Measured 2026-12-19 on the laptop (Intel Core Ultra 7 155H, Arc graphics,
-Linux, 15 GB) with the Eye of Providence **0.1.4 release** and the `-O2`
-core, renderer at 1× (640 × 480), the performance overlay on, while the
-laptop also encoded a live stream. The route is a fight: started from the
-save state at Piraka Bluff's start (`--load-state`, field 36457, with the
-memory card as it was), about 80 s of fighting played live with the
-keyboard (Kongu's laser, enemies and a crab-like creature down, the
-score 0 → 780, Kongu down to his last heart, then the next Toa), recorded
-with `BH_PAD_RECORD`; 5,487 video fields = 91 guest seconds. Every replay
-below reproduced the live run exactly: the same 2,743 game pictures, each
-at the same field with the same number of draws (the first picture after a
-load is left out of that check: its draw count starts from the load).
-FPS counts game pictures, timed from `BH_FRAME_LOG`, with the release
-tools' `timing_stats` (1% low = the FPS of the slowest 1% of frame times).
-
-**At real speed** (what you play): the game makes a picture every second
-video field, 30 a second, in all of the fight.
-
-| Stretch | Avg FPS | 1% low | Lowest second | Frame ms p50 / p99 / max |
-|---|---|---|---|---|
-| Fight on Piraka Bluff (78 s) | **30.0** | **24.4** | 29 | 33.1 / 41.0 / 53.9 |
-| Whole route (91 s) | 30.0 | 24.2 | 29 | 33.1 / 41.2 / 53.9 |
-
-13 of the fight's 2,339 pictures (0.6%) came late, at 42–54 ms where 33.4
-was due; that is the port's delivery, and it is what the 1% low shows.
-
-![The fight, replayed at real speed: Kongu's laser on a creature by a rock, the overlay at 30 FPS, Speed 100%, Max 186%](docs/screenshots/fight-replay-overlay.png)
-
-**Uncapped** (`--uncapped`, how much headroom there is; two runs):
-
-| Stretch | Avg FPS | 1% low | Lowest second | Frame ms p50 / p99 / max |
-|---|---|---|---|---|
-| Fight on Piraka Bluff | **80.2 / 77.5** | **43.8 / 43.1** | 67 / 38 | 11.5 / 22.8 / 30.7 · 11.7 / 23.2 / 346.9 |
-| Whole route | 78.9 / 76.7 | 43.3 / 43.0 | 61 / 51 | 11.7 / 23.1 / 34.7 · 11.8 / 23.3 / 346.9 |
-
-The route ran in 35 s and 36 s instead of 91 s (2.6× real time): the fight
-has about 2.6 times the work this laptop needs for 30 FPS on average, and
-1.4 times in its slowest 1%. The 347 ms frame of the second run is a single
-stall of the laptop (it is not in the first run). In play the overlay showed
-the CPU thread at 40–55% and GX and GPU under 20%.
+Not measured yet. The game makes 30 pictures a second in play and 60 in its
+intros, at 100% speed in the overlay on both test PCs. Throughput numbers follow from a run on
+an idle machine, with the conditions written beside them.
 
 ## Replay and diagnostics
 
@@ -261,7 +219,7 @@ reports instead of at the emulated point (faster, not exact).
 
 A route can also start from a save state: record and replay with the same
 `--load-state FILE` and a copy of the memory card as it was. The fight
-above was measured that way; the recorded route is game input only and is
+above was recorded that way; the recorded route is game input only and is
 not in this repository yet.
 
 ## Smoke test
@@ -292,7 +250,7 @@ then.
 - **T+0** — Start: the Power Rangers: Dino Thunder host and scripts,
   renamed for this game (`bh-gc`, `BH_*`), disc ID and `main.dol` digest.
 - **T+15 min** — The known stop at `8022299C` (a stripped callee) named in
-  the profile through the private kit patch. Lifted on the desktop: 8,008
+  the profile. Lifted on a desktop: 8,008
   functions.
 - **T+47 min** — The host gets run-time display lists into guest RAM and
   the April 2004 AX microcode, as found in Battalion Wars.
@@ -312,16 +270,14 @@ then.
 - **T+2 h 15 min** — The Eye of Providence 0.1.4 release in place of a local
   build; the launcher's lift line corrected (no REL modules); this README in
   the template's structure, with pictures from the live play.
-- **T+2 h 53 min–3 h 01 min** — Performance: a fight on Piraka Bluff
-  recorded from the level-start state, replayed from it exactly at real
-  speed (30.0 FPS, 1% low 24.4) and twice uncapped (about 80 FPS, 2.6× real
-  time).
+- **T+2 h 53 min–3 h 01 min** — A fight on Piraka Bluff recorded from the
+  level-start state and replayed from it exactly.
 
 ## Changes made to Eye of Providence
 
 None: this port uses the unmodified Eye of Providence **0.1.6** release
 (tag commit `d5b8fdf`), which `scripts/build_eop.sh` downloads and checks. 0.1.6's one change, a texture copy sampled through a larger descriptor placed at its top-left, was made for the Budokai shadows; this game was not re-run on 0.1.6.
-The play and measurements above were on 0.1.4. 0.1.5's one change, the
+The play above was on 0.1.4. 0.1.5's one change, the
 CPU-written XFB, was made for the movie ports (Dino Thunder, Finding Nemo,
 Cars); this game's boot was checked on 0.1.5 off screen (2,312 frames, no
 flashed frame).

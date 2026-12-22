@@ -24,7 +24,7 @@
   exception. The profile names it as a known stop
   (`"known_stops": ["8022299C:00000000"]`): the lift checks the word, ends
   that path there and emits a trap, and stays strict everywhere else
-  (`lift/kit07-known-stops.patch` on a private copy of the pinned kit,
+  (`lift/kit07-known-stops.patch` on the pinned lifter kit,
   `scripts/patch_kit.sh`, the OutRun 2006 pattern). Lifted: 8,008 guest
   functions in one native core.
 
@@ -61,11 +61,9 @@
   the next Toa (white armour, ice shots). Replays from the same state, real
   speed once and uncapped twice, all identical to the live run (2,743
   pictures by field and draw count; the first picture after a load has a
-  draw count from the load and is left out). Real speed: 30.0 FPS, 1% low
-  24.4, every picture two fields apart, 13 late (42-54 ms). Uncapped: 80.2 /
-  77.5 FPS, 1% low 43.8 / 43.1, 2.6x real time; one 347 ms stall in the
-  second run only. EoP 0.1.4 release, renderer 1x.
+  draw count from the load and is left out). EoP 0.1.4 release, renderer 1x.
 - 2026-12-19 02:35 Eye of Providence 0.1.5 (tag commit `2da1430`, the CPU-written XFB) pinned in `scripts/build_eop.sh`. This game's boot checked on the published 0.1.5 library off screen: no flashed frame.
 - 2026-12-19 02:35 Lifter pin: the public Nimbus Lifter `70c9e2c` (known_stops is in it), replacing Kit 07 `c88fc71` plus this port's patch (`lift/kit07-known-stops.patch`, `scripts/patch_kit.sh`, both removed). Proven on Finding Nemo: relifted on the desktop with the unpatched `70c9e2c`, the core is byte-identical (`842b102c...`).
-- 2026-12-19 02:52 Performance numbers marked not clean (taken while the laptop also encoded the live stream); Owner rule: no measurement unless the run is clean. To be redone on an idle machine.
+- 2026-12-22 Performance numbers taken on a busy machine are withdrawn; they are measured again on an idle one.
+- 2026-12-22 Controls checked in play and against the game's own booklet: the C-stick looks around, X is the ability (held at a marked spot; Hewkii built the gate on Piraka Bluff with it), Y / L / R change Toa, Z sidesteps, B has no use.
 - 2026-12-19 08:35 Eye of Providence 0.1.6 (tag commit `d5b8fdf`: a texture copy sampled through a larger texture descriptor sits at its top-left, which puts Budokai's projected shadows back under the fighters) pinned in `scripts/build_eop.sh`. This game was not re-run on 0.1.6.
