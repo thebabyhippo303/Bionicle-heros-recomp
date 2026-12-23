@@ -33,7 +33,7 @@ three are frames from the live feed of the fight.
 **Verified so far** — boot through the health and safety screen, the
 license screen, the Piraka and TT Games intros and the title; New Game; an
 empty memory card gets the game's file and its first save (slot 1), and the
-autosave notice; in control of Toa Jaller in the hub (30 FPS); the Zone
+autosave notice; in control of Toa Jaller in the hub; the Zone
 Select hall (Avak's Stronghold, Reidak's Desert and Zaktan's Jungle locked,
 Vezok's Coastline open); the Piraka Bluff portal, the level's opening scene,
 and the first fight as Toa Kongu (enemies down, containers shot open, 170
@@ -194,9 +194,8 @@ has the exact verified list, the stops met and how each was closed.
 
 ## Performance
 
-Not measured yet. The game makes 30 pictures a second in play and 60 in its
-intros, at 100% speed in the overlay on both test PCs. Throughput numbers follow from a run on
-an idle machine, with the conditions written beside them.
+Not measured yet. The numbers will be uncapped throughput on one and the same
+scene, taken on an idle machine, with the hardware and conditions beside them.
 
 ## Replay and diagnostics
 
@@ -258,7 +257,7 @@ then.
 - **T+1 h 37 min** — First boot: a black screen, the game waiting in
   `GXWaitDrawDone`.
 - **T+1 h 41 min** — The draw-done held behind a pending token: first
-  picture, the health and safety screen at 30 FPS; then the license screen,
+  picture, the health and safety screen; then the license screen,
   the Piraka and TT Games intros, the title, New Game, the memory card's
   file and first save, and Toa Jaller in the hub.
 - **T+1 h 44 min** — Save states proven in the hub.
