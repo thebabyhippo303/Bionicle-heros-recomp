@@ -1,9 +1,65 @@
-# BIONICLE Heroes · GameCube to Linux - Windows & Android coming soon
+<div align="center">
+
+# BIONICLE Heroes
+
+**Native static recompilation of *BIONICLE Heroes* (GameCube, USA · `GVHE4F`) for Linux x86-64, Windows x64, and Android arm64**
+
+[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
+[![Release: v0.1.0](https://img.shields.io/badge/Release-v0.1.0%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Bionicle-heros-recomp/releases/tag/v0.1.0)
+[![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#prebuilt-launchers-v010)
+[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%209e01e42-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
+[![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%203afce85-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
+[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.18-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
+[![Visit nimbusrecomp.org](https://img.shields.io/badge/web-nimbusrecomp.org-ff69b4.svg)](https://nimbusrecomp.org)
+
+</div>
+
+---
+
+## Built with Recomp Die Press
+
+This standalone release was produced with **Recomp Die Press**, TNRP's streamlined single-file port packaging system for **Linux x86-64 (`.run`)**, **Windows x64 (`.exe`)**, and **Android arm64 (`.apk`)**.
+
+- **More efficient & lightweight:** each game ships as one self-contained standalone launcher instead of a full multi-console hub, with direct intake for `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` discs.
+- **Current differences vs. TNRP's main Nimbus launcher:** Recomp Die Press builds are still missing a few features from TNRP's main Nimbus launcher — most notably our **pre-built shader tooling**. Until that shader tooling is integrated, **expect occasional mid-game shader compilation stutter** on first playthroughs as new effects appear.
+- **Same-day upgrades across every port:** because every Recomp Die Press title shares the same pipeline, once shader tooling or any new host, renderer, or launcher feature is integrated, **all Recomp Die Press ports can be re-pressed in a single day** so every game receives the update together.
+
+**Ports built with Recomp Die Press:**
+[Beyblade VForce: Super Tournament Battle](https://github.com/thebabyhippo303/BeyBlade-VForce-GameCube-Recomp) (`GBTE70`) · [Darkened Skye](https://github.com/thebabyhippo303/Darkened-Sky-Recomp) (`GDQE7L`) · [Finding Nemo](https://github.com/thebabyhippo303/Finding-Nemo-Recomp) (`GNEE78`) · [Disney-Pixar Cars](https://github.com/thebabyhippo303/Cars-Recomp-GC-Bringup) (`GKJE78`) · [Hello Kitty Roller Rescue](https://github.com/thebabyhippo303/Hello-Kitty-Roller-Rescue-GC-Recomp) (`GH6EAF`) · [TMNT 3: Mutant Nightmare](https://github.com/thebabyhippo303/TMNT3-GC-RECOMP) (`G3QEA4`) · [Samurai Jack: The Shadow of Aku](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp) (`GJCE8P`) · [BIONICLE Heroes](https://github.com/thebabyhippo303/Bionicle-heros-recomp) (`GVHE4F`)
+
+---
+
+## Prebuilt Launchers ([`v0.1.0` on Releases](https://github.com/thebabyhippo303/Bionicle-heros-recomp/releases/tag/v0.1.0))
+
+Download the standalone launcher for your platform, open it, pick your legally dumped USA `GVHE4F` disc, and press **Play** — no coding or build toolchain required.
+
+| Platform | Download (`v0.1.0`) | Size | How to run |
+| :--- | :--- | ---: | :--- |
+| **Linux x86-64** | [`bionicle-heroes-gvhe4f-linux-x86_64.run`](https://github.com/thebabyhippo303/Bionicle-heros-recomp/releases/download/v0.1.0/bionicle-heroes-gvhe4f-linux-x86_64.run) | 78.9 MiB | `chmod +x bionicle-heroes-gvhe4f-linux-x86_64.run && ./bionicle-heroes-gvhe4f-linux-x86_64.run` |
+| **Windows x64** | [`bionicle-heroes-gvhe4f-windows-x86_64.exe`](https://github.com/thebabyhippo303/Bionicle-heros-recomp/releases/download/v0.1.0/bionicle-heroes-gvhe4f-windows-x86_64.exe) | 107.1 MiB | Double-click to launch |
+| **Android arm64** | [`bionicle-heroes-gvhe4f-android-arm64.apk`](https://github.com/thebabyhippo303/Bionicle-heros-recomp/releases/download/v0.1.0/bionicle-heroes-gvhe4f-android-arm64.apk) | 110.5 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Bionicle-heros-recomp/releases/download/v0.1.0/SHA256SUMS) | — | Verify download integrity |
+
+**Supported disc formats:** `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` (including multi-part `.rar` archives on desktop).
+
+### What's in `v0.1.0`
+
+- **Three platforms out of the box:** standalone launchers for **Linux x86-64**, **Windows x64**, and **Android arm64**.
+- **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.18`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
+- **Controller upgrades (Eye of Providence `v0.1.18`):** Full-range smooth radial sticks, per-axis stick inversion and stick swap, 1–10 C-stick sensitivity, fixed controller rebinding, and a live dual-stick monitor in `F1 -> Controls`.
+- **Saves, save states & HD texture packs:** Memory card saves, full-state save/load (`F5` / `F7` and `F1` menu), and custom HD texture pack support.
+
+| Component | Source | Revision |
+| :--- | :--- | :--- |
+| Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ 9e01e42` |
+| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.18` |
+| Translator | [Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter) | `main @ 3afce85` |
+
+---
 
 A native static-recompilation port of **BIONICLE Heroes** (GameCube, USA,
-Rev 1, `GVHE4F`) built with the TNRP method: the game's PowerPC code is
-lifted ahead of time to C (**[Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter)
-commit `70c9e2c`**) and compiled to a native module, and a GPL-3.0 host supplies guest
+Rev 1, `GVHE4F`) built with the TNRP method and part of **[nimbusrecomp.org](https://nimbusrecomp.org)**: the game's PowerPC code is
+lifted ahead of time to C (**[Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter)**) and compiled natively, and a GPL-3.0 host supplies guest
 RAM, the Flipper device registers, timing and interrupts, pads, memory card,
 disc and the audio DSP's work. Graphics go only through
 **[Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence)
@@ -12,7 +68,7 @@ emulator and no interpreter anywhere in this tree, and no fallback path: an
 unlifted guest address, an unknown device register or an unrecognised DSP
 command is a loud stop that names itself. You supply your own disc.
 
-[Quick start](#quick-start) · [Launcher](#launcher) · [Controls](#controls) ·
+[Prebuilt Launchers](#prebuilt-launchers-v010) · [Quick start (source)](#quick-start) · [Launcher](#launcher) · [Controls](#controls) ·
 [Save states](#save-states) · [Status](#status) · [Timed development](#timed-development)
 
 ## Piraka Bluff gameplay
