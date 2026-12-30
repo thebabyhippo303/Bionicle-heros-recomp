@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name" translatable="false">BIONICLE Heroes</string>
+  <string name="shader_seed_digest" translatable="false" />
+  <string name="eop_version" translatable="false">v0.1.24</string>
+  <string name="kami_version" translatable="false">main @ 5edcd97</string>
+  <string-array name="game_ids" translatable="false">
+    <item>GVHE4F</item>
+  </string-array>
+  <string-array name="game_titles" translatable="false">
+    <item>BIONICLE Heroes</item>
+  </string-array>
+  <string-array name="game_dols" translatable="false">
+    <item>cbb7c8fbce3175d8130d3a575302fec9e28d2c5917c0f35ccddf62bb82d828ea</item>
+  </string-array>
+  <string-array name="game_rels" translatable="false">
+    <item />
+  </string-array>
+  <string-array name="game_idles" translatable="false">
+    <item />
+  </string-array>
+  <string-array name="game_shader_seeds" translatable="false">
+    <item />
+  </string-array>
+  <integer-array name="game_fps" translatable="false">
+    <item>0</item>
+  </integer-array>
+</resources>

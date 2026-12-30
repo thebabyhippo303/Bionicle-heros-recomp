@@ -1,0 +1,26 @@
+{
+  "title": "BIONICLE Heroes",
+  "slug": "bionicle-heroes-gvhe4f",
+  "version": "0.1.2",
+  "android_package": "org.nimbusrecomp.bionicleheroes",
+  "games": [
+    {
+      "id": "GVHE4F",
+      "title": "BIONICLE Heroes",
+      "console": "gc",
+      "main_dol_sha256": "cbb7c8fbce3175d8130d3a575302fec9e28d2c5917c0f35ccddf62bb82d828ea",
+      "target_fps": 0,
+      "idle": "",
+      "lift": {
+        "folder": "lift",
+        "options": [
+          "--pipeline",
+          "chain",
+          "--opt",
+          "O2"
+        ],
+        "disc_files": []
+      }
+    }
+  ]
+}
