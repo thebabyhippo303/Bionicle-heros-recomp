@@ -6,13 +6,13 @@
 
 `build.py` checks the game ID and `main.dol` before it uses a disc.
 
-## Finished programs, version 0.1.2
+## Finished programs, version 0.1.3
 
 | System | File | SHA-256 |
 | :--- | :--- | :--- |
-| Linux x86-64 | `bionicle-heroes-gvhe4f-linux-x86_64.run` | `ce1cbb087599edfccf457c81d9c0ed0f4ded204df8d56b056fde444edfa397ce` |
-| Windows x64 | `bionicle-heroes-gvhe4f-windows-x86_64.exe` | `068c60c73ddc4d4af2017afab11f659aa6fd4383a58d6eb9550d1ab0172568c3` |
-| Android arm64 | `bionicle-heroes-gvhe4f-android-arm64.apk` | `613c484a444aaa73ac6fdee48bc5709902577793b437a219eecce749b5989ec1` |
+| Linux x86-64 | `bionicle-heroes-gvhe4f-linux-x86_64.run` | `e5eb3e25beeb2346cfaa05299372bd98653dfd142ffdcceede067de04bc87d58` |
+| Windows x64 | `bionicle-heroes-gvhe4f-windows-x86_64.exe` | `0aaeff97b8c8f398a92ff78ea59bcc32abc1cab7aa69c308ccd9b15efb24f6cf` |
+| Android arm64 | `bionicle-heroes-gvhe4f-android-arm64.apk` | `1e71131be255e7a7d1917e2041f5de5e80e776bb620ae5ce7d5855ab09bf3d5e` |
 
 These record how the programs were made. They don't say how far the game has been played.
 
@@ -20,8 +20,8 @@ These record how the programs were made. They don't say how far the game has bee
 
 | Part | Source | Revision |
 | :--- | :--- | :--- |
-| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `5edcd97a8040bb4d02544514998df20b15785244` |
-| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.24` |
+| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `6d4b5437bf5b5f779dc0931b54af9e8170af176b` |
+| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.26` |
 | Lifter | https://github.com/thebabyhippo303/Nimbus-Lifter | `66c75eb4c045be1be1324e05ce33ac24fa9ce8c0` |
 | SDL 3.4.10 | https://github.com/libsdl-org/SDL | `12b34280415ec8418c864408b93d008a20a6530687ee613d60bfbd20411f2785` (archive SHA-256) |
 

@@ -1,7 +1,7 @@
 {
   "title": "BIONICLE Heroes",
   "slug": "bionicle-heroes-gvhe4f",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "android_package": "org.nimbusrecomp.bionicleheroes",
   "games": [
     {
